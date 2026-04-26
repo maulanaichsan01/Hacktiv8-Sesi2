@@ -1,3 +1,11 @@
+<<<<<<< HEAD
 /node_modules
 .env
 package-lock.json
+=======
+# Object file
+*.o
+
+# Ada Library Information
+*.ali
+>>>>>>> 595e7f49f1101e0efe8ec0d38a9248b7ff8234d4

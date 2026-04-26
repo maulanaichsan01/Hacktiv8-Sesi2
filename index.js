@@ -46,8 +46,6 @@ app.post("/generate-from-image", upload.single("image"), async (req, res) => {
 
     res.status(200).json({ result: response.text });
   } catch (e)   {
-    console.log(e);
-    res.status(500).json({ message: message });
   }
 });
 
@@ -60,15 +58,13 @@ app.post("/generate-from-document", upload.single("document"), async (req, res) 
     const response  = await ai.models.generateContent({
         model: GEMINI_MODEL,
         contents: [
-            { text: prompt?? "tolong saya untuk untuk buat ringkasan dokumen terlampir.", type: "text"},
+            { text: prompt?? "Tolong saya untuk untuk buat ringkasan dokumen terlampir.", type: "text"},
             { inlineData: { data: base64Document, mimeType: req.file.mimetype}},
         ],
     });
 
     res.status(200).json({ result: response.text });
  } catch (e) {
-    console.log(e);
-    res.status(500).json({ message: message });
  }
 });
 
@@ -87,7 +83,5 @@ app.post("/generate-from-audio", upload.single("audio"), async (req, res) => {
 
         res.status(200).json({ result: response.text });
     } catch (e) {
-      console.log(e);
-      res.status(500).json({ message: message });
     }
 });
